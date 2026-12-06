@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/*
+ * Swim Academy tokens — copied from the design system's tokens.json.
+ * Light is the default; dark follows the visitor's OS setting (no toggle, no flash).
+ */
+:root {
+  color-scheme: light;
+  --background: #f3fafa;
+  --foreground: #0f5f6b;
+  --card: #ffffff;
+  --card-foreground: #0f5f6b;
+  --primary: #0f5f6b;
+  --primary-foreground: #ffffff;
+  --secondary: #e5f4f3;
+  --secondary-foreground: #0f5f6b;
+  --muted: #e5f4f3;
+  --muted-foreground: #3d6a72;
+  --accent: #ffd24d;
+  --accent-foreground: #0f5f6b;
+  --destructive: #d92d20;
+  --border: rgba(15, 95, 107, 0.16);
+  --input: rgba(15, 95, 107, 0.24);
+  --ring: #0f5f6b;
+
+  /* Fixed illustration colours: identical in both themes. */
+  --pool-teal: #0f5f6b;
+  --pool-light: #3fa3ae;
+  --pool-sun: #ffd24d;
+  --pool-mist: #e5f4f3;
+  --pool-wave: #5c929a;
+  --pool-wave-deep: #3f7f89;
+  --pool-foam: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #0b2a2f;
+    --foreground: #e6f5f4;
+    --card: #123a40;
+    --card-foreground: #e6f5f4;
+    --primary: #3fa3ae;
+    --primary-foreground: #0b2a2f;
+    --secondary: #1a4a51;
+    --secondary-foreground: #e6f5f4;
+    --muted: #1a4a51;
+    --muted-foreground: #a9cdd0;
+    --destructive: #ff8a80;
+    --border: rgba(230, 245, 244, 0.14);
+    --input: rgba(230, 245, 244, 0.2);
+    --ring: #3fa3ae;
+  }
+}
+
+/* Colours and fonts point at runtime variables, so they are "inline". */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-pool-teal: var(--pool-teal);
+  --color-pool-light: var(--pool-light);
+  --color-pool-sun: var(--pool-sun);
+  --color-pool-mist: var(--pool-mist);
+  --color-pool-wave: var(--pool-wave);
+  --color-pool-wave-deep: var(--pool-wave-deep);
+  --color-pool-foam: var(--pool-foam);
+
+  --font-sans: var(--font-nunito), var(--font-tajawal), system-ui, sans-serif;
+  --font-arabic: var(--font-tajawal), system-ui, sans-serif;
+  --font-wordmark: var(--font-nunito), system-ui, sans-serif;
+}
+
+/* Static values. NOT inline, so the Arabic block below can override line-heights. */
+@theme {
+  --radius-sm: 8.4px;
+  --radius-md: 11.2px;
+  --radius-lg: 14px;
+  --radius-xl: 19.6px;
+  --radius-2xl: 25.2px;
+  --radius-3xl: 30.8px;
+  --radius-4xl: 36.4px;
+
+  --spacing-touch: 44px; /* touch-target: every tappable control */
+  --spacing-tile: 56px; /* choice-tile-min */
+
+  /* hero token is 24/30 (leading-tight). 5xl/6xl are website-only sizes. */
+  --text-2xl--line-height: 1.25;
+  --text-5xl--line-height: 1.1;
+  --text-6xl--line-height: 1.05;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem; /* sticky header height + breathing room */
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-weight: 500; /* body is 500: we only load 500 / 700 / 800 */
+  }
+
+  /* Arabic: Tajawal, line-height 1.7 for running text, never letter-spacing. */
+  html:lang(ar) {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
+    --text-xs--line-height: 1.7;
+    --text-sm--line-height: 1.7;
+    --text-base--line-height: 1.7;
+    --text-lg--line-height: 1.7;
+    --text-xl--line-height: 1.7;
+    --text-2xl--line-height: 1.5;
+    --text-3xl--line-height: 1.5;
+    --text-4xl--line-height: 1.4;
+    --text-5xl--line-height: 1.35;
+    --text-6xl--line-height: 1.3;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--accent) 55%, transparent);
+    color: var(--accent-foreground);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* The pool picture's lane rope: foam and sun dashes, 10px each. */
+@utility lane-rope {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--pool-foam) 0 10px,
+    var(--pool-sun) 10px 20px
+  );
+}
